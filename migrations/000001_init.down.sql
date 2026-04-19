@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS biblio.books;
+DROP SCHEMA IF EXISTS biblio;
