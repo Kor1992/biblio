@@ -4,12 +4,12 @@ services:
   postgres:
     image: postgres:15-alpine
     container_name: biblio-postgres
+    network_mode: host          # ← добавили
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: biblio
-    ports:
-      - "5432:5432"
+    # ports убрали, потому что host-сеть открывает все порты контейнера на хосте
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

@@ -1,12 +1,6 @@
 package main
 
 import (
-	"github.com/Kor1992/biblio/internal/config"
-	"github.com/Kor1992/biblio/internal/logger"
-	"github.com/Kor1992/biblio/internal/repository/postgres"
-	"github.com/Kor1992/biblio/internal/service"
-	"github.com/Kor1992/biblio/internal/transport/http/handler"
-	"github.com/Kor1992/biblio/internal/transport/http/middleware"
 	"context"
 	"log"
 	"net/http"
@@ -14,6 +8,15 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+
+	"github.com/Kor1992/biblio/internal/config"
+	"github.com/Kor1992/biblio/internal/logger"
+	"github.com/Kor1992/biblio/internal/repository/postgres"
+	"github.com/Kor1992/biblio/internal/service"
+	"github.com/Kor1992/biblio/internal/transport/http/handler"
+	"github.com/Kor1992/biblio/internal/transport/http/middleware"
+
+	_ "net/http/pprof"
 
 	"github.com/jackc/pgx/v5/pgxpool"
 )
@@ -52,6 +55,7 @@ func main() {
 	mux.HandleFunc("PUT /books/{id}", h.Update)
 	mux.HandleFunc("DELETE /books/{id}", h.Delete)
 	mux.HandleFunc("PATCH /books/{id}/status", h.SetStatus)
+	mux.Handle("/debug/pprof/", http.DefaultServeMux)
 
 	handler := middleware.LoggingHandler(logger,
 		middleware.Recovery(logger,
