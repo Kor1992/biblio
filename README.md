@@ -1,28 +1,77 @@
-# 📚 Biblio — REST API для библиотеки
+# Biblio — Library REST API
 
-[![Go Version](https://img.shields.io/badge/Go-1.22+-00ADD8?style=flat&logo=go)](https://go.dev/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15+-4169E1?style=flat&logo=postgresql)](https://www.postgresql.org/)
-[![Docker](https://img.shields.io/badge/Docker-✔-2496ED?style=flat&logo=docker)](https://www.docker.com/)
+REST API-сервис библиотеки на Go и PostgreSQL.
 
-Полноценное REST API для управления книгами с чистой архитектурой.
+Проект реализует базовые операции управления книгами, поиск и пагинацию. Архитектура разделяет обработку HTTP-запросов, бизнес-логику и работу с базой данных.
 
-## 🛠 Технологии
+## Возможности
 
-- **Go 1.22+** — HTTP-сервер, роутинг
-- **PostgreSQL 15** — база данных
-- **pgx/v5** — драйвер PostgreSQL
-- **golang-migrate** — миграции
-- **slog** — структурированное логирование (JSON)
-- **Docker / Docker Compose** — контейнеризация
-- **testify** — unit-тесты
+* CRUD-операции с книгами;
+* поиск и фильтрация книг;
+* пагинация;
+* middleware для логирования запросов;
+* middleware для обработки ошибок;
+* проверка `Content-Type`;
+* graceful shutdown;
+* unit-тестирование сервисного слоя с mock-репозиторием;
+* миграции базы данных.
 
-## 🏗 Архитектура
+## Архитектура
 
-cmd/server/ # Точка входа
-internal/
-├── domain/ # Бизнес-модели
-├── repository/ # Интерфейсы + PostgreSQL реализация
-├── service/ # Бизнес-логика
-├── transport/http/ # HTTP-хендлеры и middleware
-├── config/ # Конфигурация (.env)
-└── logger/ # slog логгер
+```text
+HTTP Handler
+     ↓
+Service
+     ↓
+Repository
+     ↓
+PostgreSQL
+```
+
+Бизнес-логика находится в сервисном слое, а взаимодействие с PostgreSQL — в repository.
+
+## Технологии
+
+* Go
+* PostgreSQL
+* pgx / pgxpool
+* REST API
+* slog
+* Docker
+* Docker Compose
+* golang-migrate
+* Unit-тесты
+
+## Тестирование
+
+Сервисный слой покрыт unit-тестами с использованием mock-репозитория.
+
+Тесты позволяют проверять бизнес-логику независимо от реальной базы данных.
+
+## Обработка HTTP-запросов
+
+В приложении используются middleware для:
+
+* логирования HTTP-запросов;
+* обработки panic и восстановления после ошибок;
+* проверки `Content-Type`.
+
+При завершении приложения выполняется graceful shutdown для корректного закрытия ресурсов.
+
+## Работа с базой данных
+
+Для взаимодействия с PostgreSQL используется `pgxpool`.
+
+Изменения структуры базы данных управляются через миграции `golang-migrate`.
+
+## Запуск
+
+Проект можно запустить в Docker Compose:
+
+```bash
+docker compose up --build
+```
+
+## Цель проекта
+
+Проект использовался для практики разработки REST API на Go, работы с PostgreSQL, middleware, миграциями, graceful shutdown и unit-тестирования бизнес-логики.
